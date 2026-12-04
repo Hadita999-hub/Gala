@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "BusinessSettingsProfile": {
+      "title": "BusinessSettingsProfile",
+      "description": "Configuración personalizada del negocio, colores, íconos y estilo de mini factura del usuario.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string" },
+        "businessSlogan": { "type": "string" },
+        "businessPhone": { "type": "string" },
+        "businessAddress": { "type": "string" },
+        "businessPaymentInfo": { "type": "string" },
+        "invoiceFooter": { "type": "string" },
+        "currencySymbol": { "type": "string" },
+        "defaultMarginPercent": { "type": "number" },
+        "defaultTaxPercent": { "type": "number" },
+        "paletteId": { "type": "string" },
+        "themeModeId": { "type": "string" },
+        "cornerStyleId": { "type": "string" },
+        "businessIconId": { "type": "string" },
+        "invoiceAccentHex": { "type": "integer" },
+        "invoiceShowPayments": { "type": "boolean" },
+        "invoiceShowSlogan": { "type": "boolean" },
+        "catalogColumns": { "type": "integer" },
+        "autoDeductStock": { "type": "boolean" },
+        "backgroundStyleId": { "type": "string" },
+        "backgroundOpacity": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "currencySymbol", "paletteId", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Cliente registrado en el directorio del negocio.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Producto del inventario con costos, cálculo de precio sugerido y visibilidad en catálogo.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "sku": { "type": "string" },
+        "materialCost": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "packagingCost": { "type": "number" },
+        "desiredMarginPercent": { "type": "number" },
+        "taxOrFeePercent": { "type": "number" },
+        "pricingMethod": { "type": "string", "enum": ["MARKUP", "MARGIN"] },
+        "customSellingPrice": { "type": "number" },
+        "stock": { "type": "integer" },
+        "minStockAlert": { "type": "integer" },
+        "showInCatalog": { "type": "boolean" },
+        "iconId": { "type": "string" },
+        "accentColorHex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "materialCost", "laborCost", "packagingCost", "desiredMarginPercent", "taxOrFeePercent", "pricingMethod", "stock", "minStockAlert", "showInCatalog", "iconId", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido de cliente con líneas de productos, descuentos, envío y estado de entrega.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "notes": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "deliveryStatus": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "READY", "DELIVERED", "CANCELLED"] },
+        "dueDateMillis": { "type": "integer" },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "subtotal", "discountAmount", "shippingFee", "totalAmount", "deliveryStatus", "items", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Abono o pago registrado para un pedido.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["CASH", "TRANSFER", "CARD", "OTHER"] },
+        "note": { "type": "string" },
+        "paidAt": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "amount", "method", "paidAt", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Gasto operativo del negocio.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "dateMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amount", "dateMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettingsProfile" },
+      "description": "Configuración y personalización de marca del usuario."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Clientes privados del usuario."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Productos y costos del usuario."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos de clientes del usuario."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Abonos asociados a pedidos del usuario."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Gastos del negocio del usuario."
+    }
+  }
+}

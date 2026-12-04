@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">PedidoPro</string>
+    <string name="nav_orders">Pedidos</string>
+    <string name="nav_products">Productos</string>
+    <string name="nav_catalog">Catálogo</string>
+    <string name="nav_clients">Clientes</string>
+    <string name="nav_customize">Ajustes</string>
+</resources>

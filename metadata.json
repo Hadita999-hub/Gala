@@ -1,0 +1,6 @@
+{
+  "name": "PedidoPro",
+  "description": "Gestión de pedidos de clientes, abonos y saldos pendientes, calculadora de costos y precio de venta, catálogo personalizado, mini facturas y sincronización en la nube.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
